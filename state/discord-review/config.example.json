@@ -1,0 +1,19 @@
+{
+  "transport": "discord",
+  "mode": "daily_review_v1",
+  "destination": {
+    "kind": "guild_channel",
+    "channel_id": "SET_LOCALLY"
+  },
+  "batch_defaults": {
+    "count": 3,
+    "recent_limit": 60
+  },
+  "credentials": {
+    "token_env_var": "DISCORD_BOT_TOKEN"
+  },
+  "notes": [
+    "Create a local config.json beside this file if you want persistent non-secret defaults.",
+    "Keep the bot token in an environment variable only."
+  ]
+}

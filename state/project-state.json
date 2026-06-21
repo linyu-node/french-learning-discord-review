@@ -1,0 +1,151 @@
+{
+  "project_id": "french-learning",
+  "project_name": "French Learning",
+  "owner_agent": "french-learning",
+  "status": "discord_daily_review_v1_production_workflow_landed",
+  "phase": "phase-5-discord-daily-review-production",
+  "updated_at": "2026-06-19T11:00:00+08:00",
+  "objective": "Own a low-maintenance French screenshot review workflow that preserves the existing 08:00 Telegram delivery of 10 Duolingo images while validating and planning a local French text-to-speech path for Telegram voice notes.",
+  "scope": [
+    "Duolingo French screenshots",
+    "source-folder management",
+    "random daily sampling",
+    "short-term repeat avoidance",
+    "Telegram delivery",
+    "sent-history tracking"
+  ],
+  "non_goals": [
+    "translation",
+    "LLM analysis",
+    "database",
+    "image classification",
+    "image corpus relocation"
+  ],
+  "live_assets": {
+    "image_dir": "~/Pictures/Duolingo-French-Review",
+    "image_count_estimate": 5963,
+    "automation_dir": "~/.openclaw/workspace/automation/duolingo-review",
+    "automation_config": "~/.openclaw/workspace/automation/duolingo-review/config.json",
+    "state_path": "~/.openclaw/workspace/automation/duolingo-review/state.json",
+    "log_path": "~/.openclaw/workspace/logs/duolingo-review.log",
+    "launchd_plist": "~/Library/LaunchAgents/ai.openclaw.duolingo-french-review.plist"
+  },
+  "current_baseline": {
+    "schedule_time": "08:00",
+    "daily_count": 10,
+    "recent_limit": 60,
+    "channel": "telegram",
+    "telegram_target_kind": "direct user target",
+    "history_tracking": "json file with recent_sent, history, last_run, and last_count"
+  },
+  "v2_direction": {
+    "ownership_model": "agent-owned wrapper around the existing automation",
+    "keep_existing_automation": true,
+    "phase_scope": "technical validation of Telegram study-item audio behavior and feasibility evaluation of alternative delivery surfaces without live integration",
+    "planned_capabilities": [
+      "local OCR for French text indexing",
+      "Telegram button for French-only read-aloud",
+      "filter playback to French text only, excluding Chinese and Duolingo UI text"
+    ],
+    "evaluation_priority": [
+      "existing Azure Speech plugin",
+      "Telegram voice-note delivery path",
+      "French pronunciation quality"
+    ]
+  },
+  "installed_capabilities": {
+    "telegram_channel": true,
+    "existing_image_send_workflow": true,
+    "azure_speech_plugin_installed": true,
+    "azure_speech_config_evidence_found": false,
+    "local_thomas_enhanced_validated": true,
+    "ffmpeg_installed": true,
+    "telegram_ogg_opus_voice_note_validated": true
+  },
+  "validated_findings": {
+    "telegram_audio_autoplay": {
+      "status": "validated",
+      "updated_at": "2026-06-14T16:01:00+08:00",
+      "details": [
+        "`sendVoice` produced client-side sequential autoplay for the tested study flow.",
+        "`sendDocument(.ogg)` also produced client-side sequential autoplay for the tested study flow."
+      ],
+      "report": "docs/telegram-audio-behavior-spike-report-2026-06-14.md"
+    },
+    "telegram_video_workaround": {
+      "status": "validated_not_adopted",
+      "updated_at": "2026-06-14T16:01:00+08:00",
+      "details": [
+        "`mp4 + sendVideo` avoided next-item autoplay in user testing.",
+        "Telegram looped the current video and reduced card readability, so the UX was not accepted for production."
+      ],
+      "report": ".tmp/openclaw-spikes/french-video-card-spike-01/README.md"
+    },
+    "discord_research_direction": {
+      "status": "feasibility_complete",
+      "updated_at": "2026-06-14T16:12:00+08:00",
+      "details": [
+        "Discord feasibility study is complete.",
+        "Discord remains a possible next prototype because Telegram's autoplay failure mode is validated and the mp4 workaround is not acceptable UX.",
+        "Discord has not yet been proven superior in real client use and would still need a bounded prototype."
+      ],
+      "report": "docs/discord-audio-behavior-feasibility-report-2026-06-14.md"
+    },
+    "discord_audio_prototype": {
+      "status": "validated",
+      "updated_at": "2026-06-14T21:00:42+08:00",
+      "details": [
+        "Discord desktop/web did not auto-play the next `.ogg` attachment after the first tested audio ended.",
+        "The user confirmed the same no-sequential-autoplay behavior on mobile Discord.",
+        "Discord is now validated as a better fit than Telegram for this specific study flow's audio-isolation requirement."
+      ],
+      "report": "docs/discord-audio-behavior-prototype-report-2026-06-14.md"
+    }
+  },
+  "active_task": {
+    "id": "TASK-DISCORD-FIRST-SCHEDULED-RUN",
+    "summary": "Observe the first unattended 07:30 Discord Daily Review launchd run and confirm logs plus run-state updates"
+  },
+  "pending_tasks": [
+    {
+      "id": "TASK-DISCORD-FIRST-SCHEDULED-RUN",
+      "summary": "Confirm the first unattended Discord launchd run succeeds with persisted token and local channel config"
+    }
+  ],
+  "discord_daily_review_v1": {
+    "status": "production_workflow_landed_pending_first_scheduled_run",
+    "updated_at": "2026-06-19T11:00:00+08:00",
+    "command": "python3 tools/one_card_voice_wrapper.py send-discord-review",
+    "state_root": "state/discord-review",
+    "rules": [
+      "Dedicated launchd scheduler at 07:30.",
+      "No Telegram production changes.",
+      "Discord token resolves through OpenClaw SecretRef plus secrets.json.",
+      "Discord channel id resolves through state/discord-review/config.json."
+    ],
+    "validation": {
+      "count_1_secretref": "passed_2026-06-19",
+      "count_10_secretref": "passed_2026-06-19"
+    },
+    "scheduler": {
+      "type": "launchd",
+      "plist": "~/Library/LaunchAgents/ai.openclaw.french-learning-discord-review.plist",
+      "time": "07:30",
+      "timezone": "Asia/Taipei"
+    }
+  },
+  "discord_v2_state": {
+    "status": "initialized",
+    "updated_at": "2026-06-15T00:00:00+08:00",
+    "root": "state/discord-prototype",
+    "files": [
+      "state/discord-prototype/config.example.json",
+      "state/discord-prototype/recent-sent.json",
+      "state/discord-prototype/runs/"
+    ],
+    "rules": [
+      "Discord prototype state is isolated from Telegram production state and sent history.",
+      "Discord credentials remain outside repo files and state logs."
+    ]
+  }
+}

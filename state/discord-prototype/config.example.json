@@ -1,0 +1,22 @@
+{
+  "transport": "discord",
+  "mode": "prototype",
+  "destination": {
+    "kind": "guild_channel",
+    "guild_id": "SET_LOCALLY",
+    "channel_id": "SET_LOCALLY"
+  },
+  "batch_defaults": {
+    "count": 3,
+    "require_cached_audio": true,
+    "reply_thread": false
+  },
+  "credentials": {
+    "source": "environment_or_local_secure_config_only",
+    "token_env_var": "DISCORD_BOT_TOKEN"
+  },
+  "notes": [
+    "Do not commit live Discord identifiers unless the user explicitly wants them tracked.",
+    "Do not place any Discord token in repo files, docs, memory, reports, or state logs."
+  ]
+}
