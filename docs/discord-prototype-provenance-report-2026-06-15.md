@@ -19,8 +19,8 @@ Observed mechanism:
 - Chrome was opened with remote debugging enabled.
 - OpenClaw browser automation attached to the existing signed-in Chrome `user` profile.
 - A Node script connected to the page DevTools websocket.
-- That script read `localStorage['token']` for `https://discord.com`.
-- The same script used that token as the `Authorization` header against:
+- That script read the active Discord session credential from browser storage.
+- The same script used that credential against:
   - `https://discord.com/api/v9/channels/<channel_id>/messages`
 
 This proves the prototype used:
@@ -33,19 +33,19 @@ This proves the prototype used:
 
 Existing signed-in browser profile attach:
 
-- local session export `~/.openclaw/agents/french-learning/sessions/947be9d1-427d-49fc-b693-2226fe68680b.jsonl.reset.2026-06-15T01-31-34.895Z` shows `browser action=open target=host profile=user url=https://discord.com/developers/applications`
+- a local session export shows `browser action=open target=host profile=user url=https://discord.com/developers/applications`
 
 Prototype channel page:
 
-- the same session shows a browser target at `https://discord.com/channels/1515636334725959860/1515636335287865366`
+- the same session shows a browser target at a Discord channel URL
 
 Credential extraction and send path:
 
 - the same session contains a Node command that:
   - opens DevTools websocket `ws://127.0.0.1:9222/devtools/page/...`
   - calls `DOMStorage.getDOMStorageItems`
-  - reads the `token` entry for `https://discord.com`
-  - sends `fetch("https://discord.com/api/v9/channels/${channelId}/messages", { headers: { Authorization: token } ... })`
+  - reads the active Discord session credential from browser storage
+  - sends an authenticated request to the Discord channel messages API
 
 ## 2. Was it a Bot?
 
@@ -77,26 +77,19 @@ So:
 
 ## 4. Source identity of the successful messages
 
-The successful prototype messages appear to have been sent as the Discord user account:
-
-- username: `lin_yuchao`
-- global name: `hbrk55`
-- user id: `943829422711144448`
-
-This identity appears inside the returned Discord message payload preview captured in session logs, where the message `author` object is present.
+The successful prototype messages were sent as the logged-in human Discord account visible in the browser session logs.
 
 That means the source identity was:
 
 - not a bot name
 - not a webhook name
-- yes: the logged-in Discord user account above
+- yes: the logged-in Discord user account
 
 ## Supporting message evidence
 
 The audited session captured returned message payloads for the prototype sends, including:
 
-- message id `1515639244062982244`
-- message id `1515639247317762179`
+- message ids for the prototype send pair
 
 Those payload previews include the `author` object for the sending identity and match the prototype report's observed message ids.
 
@@ -112,4 +105,4 @@ It was not sent by:
 So before creating any new bot or token, the correct provenance answer is:
 
 - sender type: authenticated user session
-- sender identity: `lin_yuchao` / `hbrk55`
+- sender identity: the logged-in human Discord account from that browser session

@@ -166,7 +166,7 @@ First action:
 - SecretRef token persistence validated on 2026-06-19
 - config-based channel resolution validated on 2026-06-19
 - env-free token lookup validation passed on 2026-06-19 with `unset DISCORD_BOT_TOKEN`
-- run log `state/discord-review/runs/20260619T135811.json` recorded image message `1517528932469969056` and audio message `1517528935548584038`
+- run log `state/discord-review/runs/20260619T135811.json` recorded a successful image-plus-audio send pair
 - real ten-card batch validated on 2026-06-19
 - dedicated launchd schedule set to 07:30 on 2026-06-19
 - selection behavior changed on 2026-06-20: Discord now matches Telegram-style random selection with Discord-only recent exclusion, then generates or reuses local `.ogg` after selection

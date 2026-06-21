@@ -60,7 +60,7 @@ How V1 calls Telegram:
 - Each image is copied into `staging/` first.
 - The script shells out to OpenClaw CLI via:
   - `node <openclaw.mjs> message send --channel telegram --target <telegram_target> --media <staged_path> --message <caption>`
-- Current config target is Telegram user `7100465972`.
+- Current config target is a Telegram direct-user destination.
 - Caption is currently `法語複習`.
 
 How V1 records state:

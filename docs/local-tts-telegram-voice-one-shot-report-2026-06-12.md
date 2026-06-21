@@ -81,13 +81,13 @@ Observed output facts:
 Second send method:
 - OpenClaw `message` tool
 - channel: `telegram`
-- target: `7100465972`
+- target: project Telegram test target
 - media: local `.ogg` Opus file
 - `asVoice: true`
 
 Observed result:
 - send success: yes
-- Telegram message id: `949`
+- Telegram message id was returned
 
 ## Validation result
 
@@ -103,7 +103,7 @@ Operational conclusion:
 ## Remaining note
 
 Telegram-side user validation result:
-- message `949` plays normally
+- test message plays normally
 - Telegram displays duration as `0:01`
 - actual playback still completes the full sentence
 

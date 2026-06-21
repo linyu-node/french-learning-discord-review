@@ -104,8 +104,7 @@ Notes:
 - channel id is stored separately in `state/discord-review/config.json`
 - real env-free validation passed on 2026-06-19 after `unset DISCORD_BOT_TOKEN`
 - run log: `state/discord-review/runs/20260619T135811.json`
-- image message id: `1517528932469969056`
-- audio message id: `1517528935548584038`
+- image-plus-audio send pair: successful
 
 ### OpenAI
 

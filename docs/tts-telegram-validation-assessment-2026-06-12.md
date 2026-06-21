@@ -23,7 +23,7 @@ Practical conclusion:
 
 Facts:
 - The current live card sender already sends media to Telegram.
-- Current Telegram target in the live automation config is `7100465972`.
+- Current live automation config targets a Telegram direct-user destination.
 - `openclaw.json` has `channels.telegram.enabled = true`.
 - Telegram bot token is resolved via `secrets.json`.
 
