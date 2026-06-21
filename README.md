@@ -11,11 +11,19 @@ This project grew out of a personal French-learning workflow based on Duolingo r
 - send `image -> matching .ogg` into Discord
 - back up the workflow state to Google Drive
 
+## Start Here
+
+If you only want the current main path, start with these:
+
+- [README.md](./README.md)
+- [docs/recovery-guide-discord-daily-review.md](./docs/recovery-guide-discord-daily-review.md)
+- [tools/one_card_voice_wrapper.py](./tools/one_card_voice_wrapper.py)
+
 ## Why This Exists
 
 Telegram was fine for image delivery, but the tested study flow kept auto-playing the next audio item. Discord behaved better for this specific `image + separate audio attachment` review pattern, so the workflow moved daily audio-backed review to Discord while keeping selection and state management simple.
 
-## Current Behavior
+## Current System
 
 - card selection is random with recent-history exclusion
 - Discord selection now matches the Telegram-style selection rule
@@ -25,9 +33,9 @@ Telegram was fine for image delivery, but the tested study flow kept auto-playin
 - audio is generated locally with macOS `say` and transcoded locally with `ffmpeg`
 - the daily Discord command sends one image followed by its matching `.ogg`
 
-## Canonical Architecture
+## Main Architecture
 
-Treat this as the current production-shaped path in the repo:
+Treat this as the current production-shaped path:
 
 - entrypoint: `python3 tools/one_card_voice_wrapper.py send-discord-review`
 - source of truth for current recovery and operations: `docs/recovery-guide-discord-daily-review.md`
@@ -35,9 +43,11 @@ Treat this as the current production-shaped path in the repo:
 - scheduler shape: macOS `launchd` with separate review and backup jobs
 - transport: Discord Bot HTTP API implemented directly in `tools/one_card_voice_wrapper.py`
 
-Historical material still exists in this repo, but it is not the main architecture:
+## Historical Material
 
-- early Telegram voice and callback experiments under `state/voice-wrapper-one-card/` and related reports
+The repo still contains older exploration that is useful for provenance, but not for understanding the current system:
+
+- early Telegram voice and callback experiments under `state/voice-wrapper-one-card/`
 - prototype-only Discord planning under `state/discord-prototype/`
 - the older Chrome authenticated-session Discord prototype documented in the 2026-06-14 and 2026-06-15 reports
 
