@@ -1,5 +1,15 @@
 # Docs Index
 
+## Canonical current path
+
+Read these first if you want the current production-shaped architecture rather than the historical exploration trail:
+
+- [Recovery Guide: Discord Daily Review](./recovery-guide-discord-daily-review.md)
+- [Credential Audit 2026-06](./credential-audit-2026-06.md)
+- [Google Drive Backup Guide](./google-drive-backup-guide.md)
+
+The repo also contains older planning, Telegram experiments, and prototype reports. Those are useful for provenance, but they are not the current main operating path unless a document explicitly says so.
+
 ## Planning and architecture
 
 - [Architecture Proposal](./architecture-proposal.md)

@@ -25,6 +25,24 @@ Telegram was fine for image delivery, but the tested study flow kept auto-playin
 - audio is generated locally with macOS `say` and transcoded locally with `ffmpeg`
 - the daily Discord command sends one image followed by its matching `.ogg`
 
+## Canonical Architecture
+
+Treat this as the current production-shaped path in the repo:
+
+- entrypoint: `python3 tools/one_card_voice_wrapper.py send-discord-review`
+- source of truth for current recovery and operations: `docs/recovery-guide-discord-daily-review.md`
+- active Discord state shape: `state/discord-review/`
+- scheduler shape: macOS `launchd` with separate review and backup jobs
+- transport: Discord Bot HTTP API implemented directly in `tools/one_card_voice_wrapper.py`
+
+Historical material still exists in this repo, but it is not the main architecture:
+
+- early Telegram voice and callback experiments under `state/voice-wrapper-one-card/` and related reports
+- prototype-only Discord planning under `state/discord-prototype/`
+- the older Chrome authenticated-session Discord prototype documented in the 2026-06-14 and 2026-06-15 reports
+
+If a document conflicts with the recovery guide plus the current `send-discord-review` command, treat the recovery guide and current code as canonical.
+
 ## Repository Layout
 
 - [tools/one_card_voice_wrapper.py](./tools/one_card_voice_wrapper.py): main workflow script
